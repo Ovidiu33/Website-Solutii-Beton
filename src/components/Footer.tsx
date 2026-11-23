@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin } from 'lucide-react'
 import { useState, lazy, Suspense } from 'react'
 import Logo from './Logo'
+import { LANDINGS } from '../landings'
 
 const TermsModal = lazy(() => import('./TermsModal'))
 const PrivacyPolicyModal = lazy(() => import('./PrivacyPolicyModal'))
@@ -16,7 +17,8 @@ const LINKS = [
 
 const POLICY_BTN = 'text-sm font-display font-semibold text-ink/80 hover:text-ink border border-white/15 hover:border-accent px-3.5 py-2 rounded transition-colors whitespace-nowrap'
 
-const Footer = () => {
+// landing: pe paginile dedicate logo-ul duce la pagina principală
+const Footer = ({ landing = false }: { landing?: boolean }) => {
   const currentYear = new Date().getFullYear()
   const [isTermsOpen, setIsTermsOpen] = useState(false)
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false)
@@ -26,8 +28,9 @@ const Footer = () => {
     <footer className="theme-dark border-t border-white/10 bg-[#0d0d0d] pb-20 lg:pb-0">
       <div className="container-custom pt-14 md:pt-16 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <a href="#" className="group inline-flex" aria-label="eCAROTA, mergi la începutul paginii">
+          {/* lg: logo-ul pe rândul lui + 4 coloane; de la xl: 5 coloane */}
+          <div className="lg:col-span-12 xl:col-span-3">
+            <a href={landing ? '/' : '#'} className="group inline-flex" aria-label={landing ? 'eCAROTA, pagina principală' : 'eCAROTA, mergi la începutul paginii'}>
               <Logo className="h-7 w-auto" />
             </a>
             <h2 className="sr-only">eCAROTA</h2>
@@ -36,7 +39,20 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
+            <h3 className="font-display font-bold text-base">Servicii</h3>
+            <ul className="mt-4 space-y-3">
+              {LANDINGS.map(page => (
+                <li key={page.slug}>
+                  <a href={`/${page.slug}/`} className="link-underline text-mute hover:text-ink transition-colors">
+                    {page.short}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3 xl:col-span-2">
             <h3 className="font-display font-bold text-base">Linkuri rapide</h3>
             <ul className="mt-4 space-y-3">
               {LINKS.map(link => (
@@ -49,7 +65,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 xl:col-span-2">
             <h3 className="font-display font-bold text-base">Contact</h3>
             <ul className="mt-4 space-y-4">
               <li className="flex items-start gap-3">
@@ -74,7 +90,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 xl:col-span-2">
             <p className="font-display font-bold text-base flex items-center gap-2">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" aria-hidden="true"></span>
               Firmă autorizată

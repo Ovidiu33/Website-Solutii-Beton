@@ -3,7 +3,9 @@ import Picture from './Picture'
 import { WhatsAppIcon } from './icons'
 import { WHATSAPP_URL } from './WhatsAppButton'
 
-const Hero = () => {
+// title: pe paginile dedicate (gaură hotă etc.) se schimbă doar titlul; restul secțiunii e identic cu pagina principală
+// small: titlu lung → literă puțin mai mică, ca să rămână tot pe 2 rânduri ('all' = pe orice ecran, 'narrow' = doar sub 375 px)
+const Hero = ({ title, small }: { title?: [string, string, string]; small?: 'all' | 'narrow' }) => {
   return (
     <section id="acasa" className="theme-dark relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10 phone:inset-auto phone:inset-x-0 phone:top-16 phone:aspect-video phone-short:aspect-[9/4]">
@@ -29,10 +31,20 @@ const Hero = () => {
             </span>
           </p>
 
-          <h1 className="heading-xl uppercase text-[2.6rem] sm:text-6xl lg:text-7xl mt-5 phone:mt-4 phone-short:mt-2 short:text-5xl">
-            <span>CAROTARE</span> <span className="text-accent normal-case">și</span>{' '}
-            <span className="whitespace-nowrap">TĂIERI BETON</span>
-          </h1>
+          {title ? (
+            // aceeași mărime și aceeași înălțime (2 rânduri) ca titlul paginii principale, ca secțiunea să arate identic
+            <h1 className="heading-xl uppercase text-[2.6rem] sm:text-6xl lg:text-7xl mt-5 phone:mt-4 phone-short:mt-2 short:text-5xl grid content-center min-h-[4.94rem] sm:min-h-[7.5rem] lg:min-h-[9rem] short:min-h-[6rem]">
+              <span className={small === 'all' ? 'text-[min(1em,8.4vw)] sm:text-[0.8em]' : small === 'narrow' ? 'narrow:text-[0.9em]' : undefined}>
+                <span>{title[0]}</span> <span className="text-accent normal-case">{title[1]}</span>{' '}
+                <span className="whitespace-nowrap">{title[2]}</span>
+              </span>
+            </h1>
+          ) : (
+            <h1 className="heading-xl uppercase text-[2.6rem] sm:text-6xl lg:text-7xl mt-5 phone:mt-4 phone-short:mt-2 short:text-5xl">
+              <span>CAROTARE</span> <span className="text-accent normal-case">și</span>{' '}
+              <span className="whitespace-nowrap">TĂIERI BETON</span>
+            </h1>
+          )}
 
           <p className="mt-6 phone:mt-4 phone-short:mt-3 font-display font-semibold text-sm sm:text-base tracking-[0.08em] text-mute">
             BETON • CĂRĂMIDĂ • BCA • ASFALT <span className="whitespace-nowrap">• PIATRĂ</span>

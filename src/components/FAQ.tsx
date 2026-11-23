@@ -1,7 +1,8 @@
 import { Plus, Phone } from 'lucide-react'
 
-const FAQ = () => {
-  const faqs = [
+// extra: întrebările paginilor dedicate (gaură hotă etc.), puse primele; cele generale identice nu se repetă
+const FAQ = ({ extra = [] }: { extra?: { question: string; answer: string }[] }) => {
+  const general = [
     {
       question: "Faceți mizerie? Ce faceți cu praful și cu apa?",
       answer: "Lucrăm curat. În beton carotăm cu apă și o aspirăm pe loc, iar pe uscat aspirăm praful cu un aspirator profesional. La tăieri acoperim zona și mobilierul. La final facem curat și luăm molozul cu noi."
@@ -27,6 +28,8 @@ const FAQ = () => {
       answer: "Lucrăm în beton (inclusiv beton armat), cărămidă, BCA, piatră și asfalt. Putem carota și pereți mai groși de 1 metru."
     }
   ]
+
+  const faqs = [...extra, ...general.filter(g => !extra.some(e => e.question === g.question))]
 
   // Generate Schema.org FAQPage JSON-LD
   const faqSchema = {

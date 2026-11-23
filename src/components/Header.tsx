@@ -13,7 +13,8 @@ const NAV = [
 
 const TIKTOK = 'https://www.tiktok.com/@carotare.taiere.beton'
 
-const Header = () => {
+// landing: pe paginile dedicate (gaură hotă etc.) logo-ul duce la pagina principală; meniul rămâne în pagină
+const Header = ({ landing = false }: { landing?: boolean }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
@@ -33,7 +34,7 @@ const Header = () => {
     <header className="theme-dark fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-graphite">
       <div className="container-custom">
         <div className="flex items-center justify-between gap-6 narrow:gap-3 h-16 lg:h-20">
-          <a href="#" className="group flex items-center shrink-0" aria-label="eCAROTA, mergi la începutul paginii">
+          <a href={landing ? '/' : '#'} className="group flex items-center shrink-0" aria-label={landing ? 'eCAROTA, pagina principală' : 'eCAROTA, mergi la începutul paginii'}>
             <Logo className="h-[22px] narrow:h-[19px] lg:h-[26px] w-auto" />
             <span className="sr-only">eCAROTA</span>
           </a>
