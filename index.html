@@ -20,7 +20,10 @@
       .text-primary{color:#FF6B00}
       .min-h-screen{min-height:100vh}
       img{display:block;max-width:100%}
+      .cc-set aside[aria-label="Cookie-uri"]{display:none}
     </style>
+    <!-- Cookie banner is in the HTML from the first paint; hide it before paint if the visitor already chose -->
+    <script>if (document.cookie.indexOf('cookie-consent=') !== -1) document.documentElement.classList.add('cc-set');</script>
     
     <!-- Performance Optimizations - Preconnect moved to defer script -->
     

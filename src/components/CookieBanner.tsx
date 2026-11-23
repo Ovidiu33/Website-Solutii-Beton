@@ -4,18 +4,15 @@ import { X, Cookie, Check, Ban } from 'lucide-react'
 const CookiePolicyModal = lazy(() => import('./CookiePolicyModal'))
 
 const CookieBanner = () => {
-  const [showBanner, setShowBanner] = useState(false)
+  // Rendered in the prerendered HTML so it is visible from the first paint (it no longer pops in seconds later);
+  // for visitors who already chose, the inline script in index.html hides it before paint (class "cc-set").
+  const [showBanner, setShowBanner] = useState(true)
   const [isPolicyOpen, setIsPolicyOpen] = useState(false)
 
   useEffect(() => {
     // Check if user has already made a choice
     const cookies = document.cookie.split(';').map(c => c.trim())
-    const hasConsent = cookies.some(c => c.startsWith('cookie-consent='))
-
-    if (!hasConsent) {
-      // Show banner after a small delay
-      setTimeout(() => setShowBanner(true), 1000)
-    }
+    if (cookies.some(c => c.startsWith('cookie-consent='))) setShowBanner(false)
   }, [])
 
   const handleAccept = () => {
