@@ -1,9 +1,10 @@
 // Pagini dedicate pentru căutările frecvente din zonă („gaura hota suceava”, „gaura centrala termica”, „taiere beton” etc.).
 // Formulările vin din sugestiile Google pentru România și din rezultatele google.ro cu locația Suceava (noiembrie 2026).
 // Fiecare pagină e generată la build în dist/<slug>/index.html (prerender.mjs).
-// Textele folosesc doar informații confirmate pe pagina principală (diametre, timpi, zonă, mod de lucru).
+// Textele folosesc doar informații confirmate pe pagina principală (diametre, timpi, zonă, mod de lucru)
+// sau direct de proprietar (hotă, 26.12.2026: prin faianță, lărgirea găurilor, din interior și la etaj, montajul tubului sau al grilei).
 
-export type LandingIcon = 'circle' | 'wind' | 'target' | 'droplets' | 'clock' | 'layers' | 'square' | 'hammer'
+export type LandingIcon = 'circle' | 'wind' | 'target' | 'droplets' | 'clock' | 'layers' | 'square' | 'hammer' | 'building'
 
 export type Landing = {
   slug: string
@@ -17,6 +18,8 @@ export type Landing = {
   lead: string
   pointsTitle: string
   points: { icon: LandingIcon; title: string; text: string }[]
+  // pașii din „Cum lucrăm”, scriși pentru lucrarea asta; fără ei rămân cei de pe pagina principală
+  steps?: { title: string; text: string }[]
   faqs: { question: string; answer: string }[]
 }
 
@@ -51,13 +54,19 @@ export const LANDINGS: Landing[] = [
     title: 'Gaură Hotă Suceava și Botoșani | Cu Carota, Fără Praf',
     description: 'Facem gaura pentru hotă cu carota, în beton, cărămidă sau BCA, fără praf în bucătărie. De obicei e gata în mai puțin de o oră. Suceava, Botoșani. ☎ 0758 663 415',
     h1: ['GAURĂ', 'pentru', 'HOTĂ'],
-    lead: 'Facem gaura pentru tubul hotei cu carota, în beton, cărămidă sau BCA. Nu spargem peretele: gaura iese rotundă și curată, iar apa și praful le strângem pe loc.',
+    lead: 'Facem gaura pentru tubul hotei cu carota, în beton, cărămidă sau BCA. Nu spargem peretele: gaura iese rotundă și curată, iar apa și praful le strângem pe loc. De obicei e gata în 30–60 de minute.',
     pointsTitle: 'Cum facem gaura pentru hotă',
     points: [
-      { icon: 'circle', title: 'Diametrul potrivit hotei', text: 'Alegem carota după hotă și tubulatură, ca aburul și mirosurile să iasă fără probleme.' },
-      CLEAN,
-      { icon: 'clock', title: 'Durează 30–60 de minute', text: 'Atât ține o gaură obișnuită, într-un perete de 30–40 cm.' },
-      PRECISE,
+      { icon: 'circle', title: 'Pe măsura tubului', text: 'De obicei Ø 120 sau Ø 150 mm. Ai deja o gaură, dar e prea mică? O lărgim.' },
+      { icon: 'layers', title: 'Și prin faianță', text: 'Bucătăria e deja gata? Găurim prin faianță și perete, cu margini curate.' },
+      { icon: 'building', title: 'Din interior, și la etaj', text: 'Lucrăm din bucătărie, fără schelă afară, chiar și la etajele de sus.' },
+      { icon: 'wind', title: 'Montăm tubul sau grila', text: 'După ce facem gaura, îți punem și tubul sau grila de afară, dacă ai nevoie.' },
+    ],
+    steps: [
+      { title: 'Ne suni sau ne scrii pe WhatsApp', text: 'Spune-ne ce hotă ai și din ce e peretele. O poză din bucătărie ne ajută mult.' },
+      { title: 'Afli prețul înainte să începem', text: 'Dacă e nevoie, venim să vedem peretele. Evaluarea e gratuită.' },
+      { title: 'Venim în 1–2 zile lucrătoare', text: 'E urgent? Putem veni chiar în aceeași zi, în Suceava, Botoșani și împrejurimi.' },
+      { title: 'Bucătăria rămâne curată', text: 'Acoperim mobila și podeaua, facem gaura, aspirăm și luăm molozul cu noi.' },
     ],
     faqs: [
       price('o gaură pentru hotă'),

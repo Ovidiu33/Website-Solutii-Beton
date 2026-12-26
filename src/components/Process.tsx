@@ -19,7 +19,8 @@ const STEPS = [
   },
 ]
 
-const Process = () => {
+// steps: pașii paginii dedicate (ex. gaură hotă); fără ei, cei generali
+const Process = ({ steps = STEPS }: { steps?: { title: string; text: string }[] }) => {
   return (
     <section id="cum-lucram" className="theme-alt scroll-mt-16 lg:scroll-mt-20 py-16 md:py-24" aria-labelledby="cum-lucram-titlu">
       <div className="container-custom">
@@ -35,7 +36,7 @@ const Process = () => {
         </div>
 
         <ol className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-          {STEPS.map((step, index) => (
+          {steps.map((step, index) => (
             <li
               key={step.title}
               className="group relative rounded border border-white/10 bg-surface p-6 md:p-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/60"

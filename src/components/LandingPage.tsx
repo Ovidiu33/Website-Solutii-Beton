@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Circle, Clock, Droplets, Hammer, Layers, Square, Target, Wind } from 'lucide-react'
+import { Building2, Circle, Clock, Droplets, Hammer, Layers, Square, Target, Wind } from 'lucide-react'
 import Header from './Header'
 import Hero from './Hero'
 import TrustBanner from './TrustBanner'
@@ -16,7 +16,7 @@ import CookieBanner from './CookieBanner'
 import { type Landing, type LandingIcon } from '../landings'
 import { trackContactClicks } from '../analytics'
 
-const ICONS: Record<LandingIcon, typeof Circle> = { circle: Circle, wind: Wind, target: Target, droplets: Droplets, clock: Clock, layers: Layers, square: Square, hammer: Hammer }
+const ICONS: Record<LandingIcon, typeof Circle> = { circle: Circle, wind: Wind, target: Target, droplets: Droplets, clock: Clock, layers: Layers, square: Square, hammer: Hammer, building: Building2 }
 
 // Aceeași pagină ca cea principală (aceleași secțiuni, poze și stil). Diferă doar titlul, blocul despre lucrare
 // (imediat după cifre) și întrebările frecvente specifice, puse primele.
@@ -56,7 +56,7 @@ const LandingPage = ({ page }: { page: Landing }) => {
 
         <Services />
         <WhyUs />
-        <Process />
+        <Process steps={page.steps} />
         <Gallery />
         <FAQ extra={page.faqs} />
         <Contact />
